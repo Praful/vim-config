@@ -616,6 +616,7 @@ nnoremap <leader>ep :e $PK_PLUGINS<cr>
 nnoremap <leader>ec :e $PK_PLUGINS_CONFIG<cr>
 nnoremap <leader>eb :e $HOME/.bashrc<cr>
 nnoremap <leader>ez :e $ZDOTDIR/.zshrc<cr>
+nnoremap <leader>es :e ~/.local/share/gnome-shell/extensions/mint-shortcuts@praful.local/shortcuts.json<cr>
 nnoremap <leader>em :e $HOME/.common_environment<cr>
 nnoremap <leader>ea :e $HOME/.common_aliases<cr>
 nnoremap <leader>ew :e $DATA/PowerShell/profile.ps1<cr>
