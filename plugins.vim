@@ -111,8 +111,10 @@ Plug 'Raimondi/delimitMate'
 " previous suggestion: <M-[>
 " clear suggestion: <C-]>
 " manually trigger suggestion: <M-\>
-Plug 'github/copilot.vim'
 
+" Plug 'github/copilot.vim'
+Plug 'nexxai/chatgpt.vim'
+let g:copilot_idle_delay=400
 
 " Plug 'sheerun/vim-polyglot'
 Plug 'vim-autoformat/vim-autoformat'
