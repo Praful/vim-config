@@ -520,8 +520,9 @@ vnoremap > >gv
 " reselect last paste
 " nnoremap <expr> gp '`[' . strpart(getregtype(), 0, 1) . '`]'   " doesn't work
 " See http://stackoverflow.com/questions/4775088/vim-how-to-select-pasted-block
-nnoremap <expr> gV    "`[".getregtype(v:register)[0]."`]"
-
+" nnoremap <expr> gV    "`[".getregtype(v:register)[0]."`]"
+" simpler version that works in nvim and vim
+nnoremap gV `[v`]
 
 " Auto-commands ---------------------------------------------------------------
 
@@ -542,8 +543,9 @@ if has("autocmd")
     "message that appears when a buffer has never been saved before.
     "- Removed because it causes infinite loop if file is read-only 
     "- 20230627 - re-enabled by adding above autocmd to stop readonly files being changed 
-    autocmd BufLeave * silent! wall
-    autocmd BufLeave,FocusLost * silent! wall
+    " autocmd BufLeave * silent! wall
+    " autocmd BufLeave,FocusLost * silent! wall
+    autocmd BufLeave,FocusLost * call SaveAllKeepMarks()
 
     " When editing a file, always jump to the last known cursor position.
     " Don't do it when the position is invalid or when inside an event handler
@@ -571,6 +573,21 @@ if has("autocmd")
     autocmd BufRead * if &ft !=# 'qf' && &readonly | setlocal nomodifiable | endif
   augroup END
 endif 
+
+" Neovim's :wall resets '[ and '] to the entire buffer.
+" Preserve these marks so gV can reselect pasted text
+" even after automatic saving on FocusLost.
+function! SaveAllKeepMarks() abort
+    let start = getpos("'[")
+    let end = getpos("']")
+
+    try
+        silent! wall
+    finally
+        call setpos("'[", start)
+        call setpos("']", end)
+    endtry
+endfunction
 
 " toggle modifiable
 nnoremap <leader>ro :setlocal invmodifiable<Bar>setlocal modifiable?<CR>

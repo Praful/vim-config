@@ -324,22 +324,26 @@ xmap <silent> <C-ENTER> <Plug>SlimeRegionSend
 "
 " ---------------
 "  LLMs:
-"
+if has('nvim')
+    lua require('codex_complete').setup()
+else
+    let g:copilot_enabled = 1
+  " chatgpt.vim plugin and copilot.vim plugin
+    imap <silent><script><expr> <C-o> copilot#Accept("\<CR>")
+    let g:copilot_no_tab_map = v:true
+    imap <C-w> <Plug>(copilot-accept-word)
+    let g:copilot_idle_delay=400
+endif
 "
 " codeium
 "
 " disable tab mapping since coc uses it
-let g:codeium_no_map_tab = v:true
+" let g:codeium_no_map_tab = v:true
 " let g:codeium_server_config = "~/.codeium/config.json"
 
 " use c-o, which we also use in zsh to accept suggestion
-imap <script><silent><nowait><expr> <C-o> codeium#Accept()
+" imap <script><silent><nowait><expr> <C-o> codeium#Accept()
 
-" chatgpt.vim plugin and copilot.vim plugin
-imap <silent><script><expr> <C-o> copilot#Accept("\<CR>")
-let g:copilot_no_tab_map = v:true
-imap <C-w> <Plug>(copilot-accept-word)
-let g:copilot_idle_delay=400
 
 " Set URL of Tabby server
 " didn't work well; try again when it matures

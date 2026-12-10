@@ -113,7 +113,17 @@ Plug 'Raimondi/delimitMate'
 " manually trigger suggestion: <M-\>
 
 " Plug 'github/copilot.vim'
-Plug 'nexxai/chatgpt.vim'
+if has('nvim')
+    " Neovim-only plugins
+    Plug 'joegoggin/codex-complete.nvim'
+    " Plug 'neovim/nvim-lspconfig'
+    " Plug 'nvim-treesitter/nvim-treesitter'
+    " Plug 'saghen/blink.cmp', {'tag': '*'}
+else
+    " Vim-only plugins
+    Plug 'nexxai/chatgpt.vim'
+    " Plug 'neoclide/coc.nvim', {'branch': 'release'}
+endif
 
 " Plug 'sheerun/vim-polyglot'
 Plug 'vim-autoformat/vim-autoformat'
