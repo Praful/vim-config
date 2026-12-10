@@ -114,7 +114,6 @@ Plug 'Raimondi/delimitMate'
 
 " Plug 'github/copilot.vim'
 Plug 'nexxai/chatgpt.vim'
-let g:copilot_idle_delay=400
 
 " Plug 'sheerun/vim-polyglot'
 Plug 'vim-autoformat/vim-autoformat'

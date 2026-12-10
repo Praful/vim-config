@@ -339,6 +339,7 @@ imap <script><silent><nowait><expr> <C-o> codeium#Accept()
 imap <silent><script><expr> <C-o> copilot#Accept("\<CR>")
 let g:copilot_no_tab_map = v:true
 imap <C-w> <Plug>(copilot-accept-word)
+let g:copilot_idle_delay=400
 
 " Set URL of Tabby server
 " didn't work well; try again when it matures
