@@ -131,19 +131,21 @@ end
     -- vim.opt.cmdheight = 0
 -- end
 
-vim.api.nvim_create_autocmd({'TextChanged', 'TextChangedI'}, {
-  callback = function(event)
-    if not vim.g.started_by_firenvim or vim.g.timer_started then
-      return
-    end
+-- saving causes focus to be lost for text box; leave for now
+-- vim.api.nvim_create_autocmd({'TextChanged', 'TextChangedI'}, {
+  --
+  -- callback = function(event)
+    -- if not vim.g.started_by_firenvim or vim.g.timer_started then
+      -- return
+    -- end
 
-    vim.g.timer_started = true
-    vim.fn.timer_start(5000, function()
-      vim.g.timer_started = false
-      vim.cmd('silent write')
-    end)
-  end
-})
+    -- vim.g.timer_started = true
+    -- vim.fn.timer_start(5000, function()
+      -- vim.g.timer_started = false
+      -- vim.cmd('silent write')
+    -- end)
+  -- end
+-- })
 
 -- don't automatically takeover textareas. Use c-e or c-a-f shortcut when required
 vim.g.firenvim_config = {
