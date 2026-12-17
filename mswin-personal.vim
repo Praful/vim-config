@@ -49,6 +49,7 @@ if has("clipboard")
 
     " cmap <C-V>		<C-R>+
     cmap <S-Insert>		<C-R>+
+    
 endif
 
 " Pasting blockwise and linewise selections is not possible in Insert and
@@ -62,7 +63,9 @@ endif
     " exe 'vnoremap <script> <C-V> ' . paste#paste_cmd['v']
 " endif
 
-imap <S-Insert>		<C-R>+
+" this version inserts clipboard contents literally without applying autoindents
+inoremap <S-Insert> <C-R><C-O>+
+" imap <S-Insert>		<C-R>+
 vmap <S-Insert>		<C-R>+
 
 " Use CTRL-Q to do what CTRL-V used to do

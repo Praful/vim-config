@@ -20,6 +20,8 @@ let g:airline#extensions#coc#show_coc_status = 1
 let airline#extensions#coc#stl_format_err = '%C(L%L)'
 " * change the warning format (%C - error count, %L - line number): >
 let airline#extensions#coc#stl_format_warn = '%C(L%L)'
+" disables display of git change counts which produces an error in nvim healthcheck
+let g:airline#extensions#hunks#enabled = 0
 
 " https://github.com/andymass/vim-matchup#deferred-highlighting
 let g:matchup_matchparen_deferred = 1
@@ -784,7 +786,12 @@ endfunction
 function! RestartVim()
     " Save all modified buffers
     " wall
-    
+    "
+    if has('nvim') && exists(':restart') == 2
+      restart
+      return
+    endif
+
     " Check for unsaved buffers
     if !empty(filter(getbufinfo({'bufloaded': 1}), 'v:val.changed'))
         echoerr 'Save modified buffers before restarting'

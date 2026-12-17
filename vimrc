@@ -67,6 +67,7 @@ endfunction
 " behave mswin -> in mwswin-personal
 " this has shortcuts like c-x, c-insert. Use for Linux too
 so $PK_VIMFILES/mswin-personal.vim
+
 " endif
 
 " Basic options ---------------------------------------------------------------
@@ -114,7 +115,13 @@ set ttyfast
 set ruler
 "backspace over these places
 set backspace=indent,eol,start 
-set laststatus=2
+
+if !exists('g:started_by_firenvim') || !g:started_by_firenvim
+      set laststatus=2
+else
+      set laststatus=0
+endif
+
 set history=1000
 " Allow undos even after file has been closed and reopened
 set undofile 
@@ -880,8 +887,12 @@ if get(g:, 'colors_name', '') !=# 'catppuccin_macchiato_pk'
 endif
 
 " Status line -----------------------------------------------------------------
+if !exists('g:started_by_firenvim') || !g:started_by_firenvim
+    set laststatus=2
+else
+    set laststatus=0
+endif
 
-set laststatus=2                               " make status line always appear
 set statusline=%F%m%r%h%w\[%{strlen(&ft)?&ft:'none'}]\ (%{&ff}/%Y)\ %=line\ %l\/%L,\ col\ %c:\ 0x%-8B\ %<%P
 
 " Show line number, cursor position.

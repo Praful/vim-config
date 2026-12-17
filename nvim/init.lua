@@ -16,6 +16,9 @@ vim.cmd('source ~/.vim/vimrc')
 -- Set undo directory
 vim.o.undodir = os.getenv('PK_VIMFILES') .. '/undo-nvim//'
 
+-- map ctrl-v to paste in command-line mode
+vim.keymap.set('c', '<C-v>', '<C-r>+')
+
 if vim.g.started_by_firenvim then
     local file = io.open("/tmp/firenvim-startup.log", "a")
     if file then
@@ -105,20 +108,28 @@ if vim.g.neovide then
 end
 
 -- firenvim config --------------------------------------------------------------
+--
+if vim.g.started_by_firenvim then
+    vim.o.laststatus = 0
+    vim.o.showmode = false
+    vim.o.ruler = false
+    vim.o.cmdheight = 0
+end
 -- https://github.com/glacambre/firenvim
 
 -- manually removing status line using set laststatus=0, results in two lines,
 -- which is how many there are normally
-vim.api.nvim_create_autocmd({'UIEnter'}, {
-  callback = function(event)
-    if vim.g.started_by_firenvim then
-      -- remove clutter
-      vim.opt.laststatus = 0
-      vim.opt.number = false
-      vim.opt.signcolumn = "no"
-    end
-  end
-})
+--
+-- if vim.g.started_by_firenvim then
+--
+    -- -- remove clutter
+    -- vim.opt.laststatus = 0
+    -- vim.opt.number = false
+    -- vim.opt.signcolumn = "no"
+    -- vim.opt.showmode = false
+    -- vim.opt.ruler = false
+    -- vim.opt.cmdheight = 0
+-- end
 
 vim.api.nvim_create_autocmd({'TextChanged', 'TextChangedI'}, {
   callback = function(event)
@@ -134,7 +145,7 @@ vim.api.nvim_create_autocmd({'TextChanged', 'TextChangedI'}, {
   end
 })
 
--- don't automatically takeover textareas. Use c-e shortcut when required
+-- don't automatically takeover textareas. Use c-e or c-a-f shortcut when required
 vim.g.firenvim_config = {
     globalSettings = { alt = "all" },
     localSettings = {

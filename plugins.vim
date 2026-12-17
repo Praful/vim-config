@@ -58,8 +58,10 @@ Plug 'qpkorr/vim-bufkill'
 Plug 'glacambre/firenvim', has('nvim') ? { 'do': { _ -> firenvim#install(0) } } : {'on': []}
 
 " UI Additions ------------------------------------------------------
-Plug 'bling/vim-airline'
-
+" Plug 'bling/vim-airline'
+if !get(g:, 'started_by_firenvim', 0)
+    Plug 'bling/vim-airline'
+endif
 Plug 'catppuccin/vim', { 'as': 'catppuccin' }
 
 " Commands ------------------------------------------------------
