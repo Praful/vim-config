@@ -27,5 +27,6 @@
   "inlayHint.enable": false,
   "json.schemaDownload.trustedDomains": {
     "https://raw.githubusercontent.com": true
-  }
+  },
+  "snippets.ultisnips.pythonPrompt": false
 }
