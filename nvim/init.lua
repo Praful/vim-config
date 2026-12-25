@@ -108,44 +108,14 @@ if vim.g.neovide then
 end
 
 -- firenvim config --------------------------------------------------------------
---
+-- https://github.com/glacambre/firenvim
 if vim.g.started_by_firenvim then
     vim.o.laststatus = 0
     vim.o.showmode = false
     vim.o.ruler = false
     vim.o.cmdheight = 0
+    vim.g['airline#extensions#tabline#enabled'] = 0
 end
--- https://github.com/glacambre/firenvim
-
--- manually removing status line using set laststatus=0, results in two lines,
--- which is how many there are normally
---
--- if vim.g.started_by_firenvim then
---
-    -- -- remove clutter
-    -- vim.opt.laststatus = 0
-    -- vim.opt.number = false
-    -- vim.opt.signcolumn = "no"
-    -- vim.opt.showmode = false
-    -- vim.opt.ruler = false
-    -- vim.opt.cmdheight = 0
--- end
-
--- saving causes focus to be lost for text box; leave for now
--- vim.api.nvim_create_autocmd({'TextChanged', 'TextChangedI'}, {
-  --
-  -- callback = function(event)
-    -- if not vim.g.started_by_firenvim or vim.g.timer_started then
-      -- return
-    -- end
-
-    -- vim.g.timer_started = true
-    -- vim.fn.timer_start(5000, function()
-      -- vim.g.timer_started = false
-      -- vim.cmd('silent write')
-    -- end)
-  -- end
--- })
 
 -- don't automatically takeover textareas. Use c-e or c-a-f shortcut when required
 vim.g.firenvim_config = {

@@ -116,11 +116,6 @@ set ruler
 "backspace over these places
 set backspace=indent,eol,start 
 
-if !exists('g:started_by_firenvim') || !g:started_by_firenvim
-      set laststatus=2
-else
-      set laststatus=0
-endif
 
 set history=1000
 " Allow undos even after file has been closed and reopened
@@ -191,7 +186,7 @@ set confirm
 " ' =command history; < =lines of history; s =marks and buffer list;
 " h =save help history; n =file to save info; % =save/restore buffers
 if has('nvim')
-  if exists('g:started_by_firenvim') && g:started_by_firenvim
+  if get(g:, 'started_by_firenvim', 0)
     set shada='100,<80,s100,h
   else
     set shada='100,<80,s100,h,%,n~/.vim/shada
@@ -827,30 +822,28 @@ nnoremap <leader>rb :call RunCommandInOutputBuffer('bash')<CR>
 
 
 " Font and colours -------------------------------
+let s:is_laptop = IsOnHost('portegez30-mint') || IsOnHost('honor-fedora')
+let s:font = 'DejaVuSansMono Nerd Font Mono'
+let s:fontsize = s:is_laptop ? 11 : 9
 
 if has('nvim')
-  if IsOnHost('portegez30-mint') || IsOnHost('honor-fedora')
-    set guifont=DejaVuSansMono\ Nerd\ Font\ Mono:h11
-  else
-    set guifont=DejaVuSansMono\ Nerd\ Font\ Mono:h9
+  if s:is_laptop && get(g:, 'started_by_firenvim', 0)
+    let s:fontsize = 18
   endif
-elseif has("gui_running")
-  if has("win32")
-    set gfn=DejaVuSansMono_NFM:h9:cANSI
+  let &guifont = s:font . ':h' . s:fontsize
+
+elseif has('gui_running')
+  if has('win32')
+    set guifont=DejaVuSansMono_NFM:h9:cANSI
   elseif has('macunix')
     set guifont=DejaVuSansMNF:h13
   elseif has('unix')
-    if IsOnHost('portegez30-mint') || IsOnHost('honor-fedora')
-      set guifont=DejaVuSansMono\ Nerd\ Font\ Mono\ 11
-    else
-      set guifont=DejaVuSansMono\ Nerd\ Font\ Mono\ 9
-    endif
+    let &guifont = s:font . ' ' . s:fontsize
   endif
 
 else
   set termguicolors
-  " the font is set in the terminal emulator
-  " set gfn=DejaVuSansMono_NF:h9:cANSI
+  " The font is set in the terminal emulator
 endif
 
 let g:default_guifont = &guifont
@@ -887,11 +880,11 @@ if get(g:, 'colors_name', '') !=# 'catppuccin_macchiato_pk'
 endif
 
 " Status line -----------------------------------------------------------------
-if !exists('g:started_by_firenvim') || !g:started_by_firenvim
-    set laststatus=2
-else
-    set laststatus=0
-endif
+" if get(g:, 'started_by_firenvim', 0)
+    " set laststatus=0
+" else
+    " set laststatus=2
+" endif
 
 set statusline=%F%m%r%h%w\[%{strlen(&ft)?&ft:'none'}]\ (%{&ff}/%Y)\ %=line\ %l\/%L,\ col\ %c:\ 0x%-8B\ %<%P
 
@@ -934,13 +927,7 @@ end
 " ---------------
 " vim-airline
 " ---------------
-" if exists("g:loaded_airline")
-" add tab bar at top to show opened files
-if exists('g:started_by_firenvim') && g:started_by_firenvim
-  let g:airline#extensions#tabline#enabled = 0
-else
-  let g:airline#extensions#tabline#enabled = 1
-end
+let g:airline#extensions#tabline#enabled = 1
 
 let g:airline_powerline_fonts = 1
 " let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
