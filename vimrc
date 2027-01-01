@@ -560,7 +560,7 @@ if has("autocmd")
           \ endif
 
     autocmd BufRead,BufNewFile *.md setlocal spell
-    autocmd BufRead,BufNewFile *.txt setlocal spell
+    " autocmd BufRead,BufNewFile *.txt setlocal spell
   augroup END
 
   augroup readonly_buffers
